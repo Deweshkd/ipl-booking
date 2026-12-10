@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the IPL 2026 match schedule and plan your stadium experience.">
+  <title>IPL 2026 | Ticket Booking</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #101b3f;
+      --blue: #2448a5;
+      --gold: #f5b82e;
+      --ink: #1d2740;
+      --muted: #64708a;
+      --surface: #fff;
+      --background: #f4f6fb;
+      --border: #dfe4ef;
+      --radius: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--background); line-height: 1.6; }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    section { scroll-margin-top: 5.5rem; }
+    .container { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    .site-header { position: sticky; z-index: 5; top: 0; color: white; background: var(--navy); }
+    .nav-wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { color: var(--gold); font-size: 1.25rem; font-weight: 800; text-decoration: none; letter-spacing: .04em; }
+    .site-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; }
+    .site-nav a { padding: .55rem .75rem; border-radius: 8px; color: white; text-decoration: none; font-size: .94rem; }
+    .site-nav a:hover, .site-nav a:focus-visible { background: #ffffff20; outline: none; }
+    .hero { padding: clamp(4rem, 10vw, 8rem) 0; color: white; background: linear-gradient(110deg, #101b3fef, #2448a5c9), radial-gradient(circle at 80% 20%, #f5b82e 0, #2448a5 55%, #101b3f 100%); }
+    .hero-content { max-width: 720px; }
+    .eyebrow { color: var(--gold); font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: .4rem 0 1rem; font-size: clamp(2.4rem, 7vw, 4.8rem); line-height: 1.08; }
+    .hero p { max-width: 580px; color: #e4e9f8; font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.7rem; }
+    .button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: .65rem 1.1rem; border: 0; border-radius: 9px; background: var(--gold); color: #172044; text-decoration: none; font-weight: 750; cursor: pointer; }
+    .button:hover { filter: brightness(.95); }
+    .button-secondary { border: 1px solid #ffffff9c; background: transparent; color: white; }
+    main { padding-bottom: 3rem; }
+    .section { padding-top: 3.5rem; }
+    .section-heading { margin: 0 0 .35rem; color: var(--navy); font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.2; }
+    .section-intro { margin: 0 0 1.4rem; color: var(--muted); }
+    .about-grid, .booking-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+    .card, .table-card { padding: 1.3rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: 0 8px 24px #1720440a; }
+    .card h3 { margin: 0 0 .6rem; color: var(--navy); }
+    .card ul { margin: 0; padding-left: 1.2rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; margin-bottom: 1rem; }
+    label { display: block; margin-bottom: .35rem; font-weight: 700; }
+    input, select { width: 100%; min-height: 44px; padding: .6rem .7rem; border: 1px solid #cbd3e2; border-radius: 8px; color: var(--ink); background: white; }
+    input:focus, select:focus { outline: 3px solid #2448a533; border-color: var(--blue); }
+    .filter-control { width: min(100%, 300px); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    caption { padding: .2rem 0 .8rem; color: var(--muted); text-align: left; }
+    th, td { padding: .8rem .7rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { color: var(--navy); background: #f7f8fc; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .price { white-space: nowrap; }
+    .book-link { display: inline-block; padding: .4rem .7rem; border-radius: 7px; color: white; background: var(--blue); text-decoration: none; font-weight: 700; white-space: nowrap; }
+    .book-link:hover { background: var(--navy); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-card .button { margin-top: 1.2rem; }
+    .summary-card { align-self: start; border-top: 5px solid var(--gold); }
+    .summary-card h3 { margin-top: 0; }
+    .summary-list { display: grid; grid-template-columns: 1fr auto; gap: .7rem; margin: 0; }
+    .summary-list dt { color: var(--muted); }
+    .summary-list dd { margin: 0; text-align: right; font-weight: 700; }
+    .summary-total { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--navy); font-size: 1.25rem; }
+    .empty-state { padding: 1.5rem; color: var(--muted); text-align: center; }
+    .guidelines-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .guideline-card { border-top: 4px solid var(--gold); }
+    .site-footer { padding: 1.4rem 0; color: #e4e9f8; background: var(--navy); text-align: center; }
+    .site-footer p { margin: 0; }
+
+    @media (max-width: 760px) {
+      .nav-wrap { align-items: flex-start; flex-direction: column; padding-block: .8rem; }
+      .site-nav { justify-content: flex-start; margin-inline: -.4rem; }
+      .site-nav a { padding-inline: .5rem; font-size: .86rem; }
+      .about-grid, .booking-layout { grid-template-columns: 1fr; }
+      .guidelines-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .container { width: min(100% - 1.2rem, 1120px); }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field.full { grid-column: auto; }
+      .card, .table-card { padding: 1rem; }
+      th, td { padding: .65rem .55rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="IPL 2026 home">IPL 2026</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#matches">Matches</a>
+        <a href="#booking">Book Ticket</a>
+        <a href="#my-bookings">My Bookings</a>
+        <a href="#guidelines">Guidelines</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="container hero-content">
+      <p class="eyebrow">The biggest cricket celebration</p>
+      <h1 id="hero-title">Experience The Stadium Energy Live!</h1>
+      <p>Find your match, choose your stand, and be there for every boundary, wicket, and unforgettable moment.</p>
+      <div class="actions">
+        <a class="button" href="#matches">View Schedule</a>
+        <a class="button button-secondary" href="#booking">Book Ticket</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section" id="about" aria-labelledby="about-title">
+      <h2 class="section-heading" id="about-title">About IPL 2026</h2>
+      <p class="section-intro">A season of fierce rivalries, packed stands, and cricket at its most exciting.</p>
+      <div class="about-grid">
+        <article class="card">
+          <h3>Popular Teams</h3>
+          <ul>
+            <li>Chennai Super Kings</li>
+            <li>Mumbai Indians</li>
+            <li>Royal Challengers Bengaluru</li>
+            <li>Kolkata Knight Riders</li>
+            <li>Rajasthan Royals</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Major Match Venues</h3>
+          <ul>
+            <li>M. A. Chidambaram Stadium, Chennai</li>
+            <li>Wankhede Stadium, Mumbai</li>
+            <li>M. Chinnaswamy Stadium, Bengaluru</li>
+            <li>Eden Gardens, Kolkata</li>
+            <li>Sawai Mansingh Stadium, Jaipur</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="matches" aria-labelledby="matches-title">
+      <h2 class="section-heading" id="matches-title">Match Schedule</h2>
+      <p class="section-intro">Browse the fixtures and pick a seat for your next live match.</p>
+      <div class="filter-bar">
+        <div class="filter-control">
+          <label for="team-filter">Filter by team</label>
+          <select id="team-filter">
+            <option value="all">All teams</option>
+            <option>Chennai Super Kings</option>
+            <option>Mumbai Indians</option>
+            <option>Royal Challengers Bengaluru</option>
+            <option>Kolkata Knight Riders</option>
+            <option>Rajasthan Royals</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-card table-scroll">
+        <table id="schedule-table">
+          <caption>IPL 2026 selected fixtures and starting ticket prices (INR).</caption>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Match Number</th>
+              <th scope="col" rowspan="2">Teams</th>
+              <th scope="col" rowspan="2">Date &amp; Time</th>
+              <th scope="col" rowspan="2">Venue</th>
+              <th scope="colgroup" colspan="3">Ticket Prices</th>
+              <th scope="col" rowspan="2">Tickets</th>
+            </tr>
+            <tr>
+              <th scope="col">General</th>
+              <th scope="col">Premium</th>
+              <th scope="col">VIP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-teams="Chennai Super Kings|Mumbai Indians">
+              <th scope="row">01</th>
+              <td>Chennai Super Kings vs Mumbai Indians</td>
+              <td><time datetime="2026-03-28T19:30">28 Mar 2026, 7:30 PM</time></td>
+              <td>Chennai</td>
+              <td class="price">₹1,000</td>
+              <td class="price">₹3,000</td>
+              <td class="price">₹8,000</td>
+              <td><a class="book-link" href="#booking" data-match="01">Book</a></td>
+            </tr>
+            <tr data-teams="Royal Challengers Bengaluru|Kolkata Knight Riders">
+              <th scope="row">02</th>
+              <td>Royal Challengers Bengaluru vs Kolkata Knight Riders</td>
+              <td><time datetime="2026-03-29T19:30">29 Mar 2026, 7:30 PM</time></td>
+              <td>Bengaluru</td>
+              <td class="price">₹900</td>
+              <td class="price">₹2,800</td>
+              <td class="price">₹7,500</td>
+              <td><a class="book-link" href="#booking" data-match="02">Book</a></td>
+            </tr>
+            <tr data-teams="Rajasthan Royals|Chennai Super Kings">
+              <th scope="row">03</th>
+              <td>Rajasthan Royals vs Chennai Super Kings</td>
+              <td><time datetime="2026-03-30T19:30">30 Mar 2026, 7:30 PM</time></td>
+              <td>Jaipur</td>
+              <td class="price">₹800</td>
+              <td class="price">₹2,500</td>
+              <td class="price">₹6,500</td>
+              <td><a class="book-link" href="#booking" data-match="03">Book</a></td>
+            </tr>
+            <tr data-teams="Mumbai Indians|Kolkata Knight Riders">
+              <th scope="row">04</th>
+              <td>Mumbai Indians vs Kolkata Knight Riders</td>
+              <td><time datetime="2026-03-31T19:30">31 Mar 2026, 7:30 PM</time></td>
+              <td>Mumbai</td>
+              <td class="price">₹1,100</td>
+              <td class="price">₹3,200</td>
+              <td class="price">₹8,500</td>
+              <td><a class="book-link" href="#booking" data-match="04">Book</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="booking" aria-labelledby="booking-title">
+      <h2 class="section-heading" id="booking-title">Book Your Tickets</h2>
+      <p class="section-intro">Select your match and ticket category. Your estimated total updates as you make changes.</p>
+      <div class="booking-layout">
+        <form class="card form-card" id="booking-form">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="match-select">Match</label>
+              <select id="match-select" name="match" required>
+                <option value="01">Match 01: Chennai Super Kings vs Mumbai Indians</option>
+                <option value="02">Match 02: Royal Challengers Bengaluru vs Kolkata Knight Riders</option>
+                <option value="03">Match 03: Rajasthan Royals vs Chennai Super Kings</option>
+                <option value="04">Match 04: Mumbai Indians vs Kolkata Knight Riders</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="stand-select">Stand Category</label>
+              <select id="stand-select" name="stand" required>
+                <option value="general">General</option>
+                <option value="premium">Premium</option>
+                <option value="vip">VIP</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="ticket-quantity">Number of Tickets</label>
+              <input id="ticket-quantity" name="quantity" type="number" min="1" max="10" value="1" required>
+            </div>
+            <div class="form-field full">
+              <label for="customer-name">Name</label>
+              <input id="customer-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="customer-email">Email</label>
+              <input id="customer-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+              <label for="customer-phone">Phone Number</label>
+              <input id="customer-phone" name="phone" type="tel" autocomplete="tel" pattern="[0-9+() -]{7,20}" required>
+            </div>
+          </div>
+          <button class="button" type="submit">Confirm Booking</button>
+        </form>
+
+        <aside class="card summary-card" aria-labelledby="summary-title" aria-live="polite">
+          <h3 id="summary-title">Booking Summary</h3>
+          <dl class="summary-list">
+            <dt>Match</dt><dd id="summary-match">Match 01</dd>
+            <dt>Stand</dt><dd id="summary-stand">General</dd>
+            <dt>Ticket price</dt><dd id="summary-price">₹1,000</dd>
+            <dt>Quantity</dt><dd id="summary-quantity">1</dd>
+          </dl>
+          <p class="summary-list summary-total"><strong>Total amount</strong><strong id="summary-total">₹1,000</strong></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="my-bookings" aria-labelledby="my-bookings-title">
+      <h2 class="section-heading" id="my-bookings-title">My Ticket Bookings</h2>
+      <p class="section-intro">Your confirmed tickets will appear here.</p>
+      <div class="table-card table-scroll">
+        <table>
+          <caption>Your ticket booking records.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Booking ID</th>
+              <th scope="col">Match</th>
+              <th scope="col">Stand</th>
+              <th scope="col">Tickets</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-list">
+            <tr><td class="empty-state" colspan="5">No bookings yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="guidelines" aria-labelledby="guidelines-title">
+      <h2 class="section-heading" id="guidelines-title">Stadium Guidelines</h2>
+      <p class="section-intro">Help keep match day safe and enjoyable for everyone.</p>
+      <div class="guidelines-grid">
+        <article class="card guideline-card">
+          <h3>Ticket Verification</h3>
+          <p>Keep your valid ticket or booking QR code ready for verification at the stadium entrance.</p>
+        </article>
+        <article class="card guideline-card">
+          <h3>ID Proof Requirement</h3>
+          <p>Carry a valid government-issued photo ID that matches the details on your booking.</p>
+        </article>
+        <article class="card guideline-card">
+          <h3>Prohibited Items</h3>
+          <p>Do not bring outside food or drink, glass containers, fireworks, weapons, or other restricted items.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 IPL Ticket Booking. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const fixtures = {
+      "01": { teams: "Chennai Super Kings vs Mumbai Indians", prices: { general: 1000, premium: 3000, vip: 8000 } },
+      "02": { teams: "Royal Challengers Bengaluru vs Kolkata Knight Riders", prices: { general: 900, premium: 2800, vip: 7500 } },
+      "03": { teams: "Rajasthan Royals vs Chennai Super Kings", prices: { general: 800, premium: 2500, vip: 6500 } },
+      "04": { teams: "Mumbai Indians vs Kolkata Knight Riders", prices: { general: 1100, premium: 3200, vip: 8500 } }
+    };
+    const matchSelect = document.querySelector("#match-select");
+    const standSelect = document.querySelector("#stand-select");
+    const quantityInput = document.querySelector("#ticket-quantity");
+    const money = amount => `₹${amount.toLocaleString("en-IN")}`;
+
+    function updateSummary() {
+      const fixture = fixtures[matchSelect.value];
+      const stand = standSelect.value;
+      const quantity = Number(quantityInput.value) || 0;
+      const price = fixture.prices[stand];
+      document.querySelector("#summary-match").textContent = `Match ${matchSelect.value}: ${fixture.teams}`;
+      document.querySelector("#summary-stand").textContent = standSelect.options[standSelect.selectedIndex].text;
+      document.querySelector("#summary-price").textContent = money(price);
+      document.querySelector("#summary-quantity").textContent = quantity;
+      document.querySelector("#summary-total").textContent = money(price * quantity);
+    }
+
+    [matchSelect, standSelect, quantityInput].forEach(field => field.addEventListener("input", updateSummary));
+
+    document.querySelector("#team-filter").addEventListener("change", event => {
+      const selectedTeam = event.target.value;
+      document.querySelectorAll("#schedule-table tbody tr").forEach(row => {
+        row.hidden = selectedTeam !== "all" && !row.dataset.teams.split("|").includes(selectedTeam);
+      });
+    });
+
+    document.querySelectorAll(".book-link").forEach(link => {
+      link.addEventListener("click", () => {
+        matchSelect.value = link.dataset.match;
+        updateSummary();
+      });
+    });
+
+    document.querySelector("#booking-form").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!event.currentTarget.reportValidity()) return;
+      const fixture = fixtures[matchSelect.value];
+      const quantity = Number(quantityInput.value);
+      const stand = standSelect.options[standSelect.selectedIndex].text;
+      const total = fixture.prices[standSelect.value] * quantity;
+      const bookingsList = document.querySelector("#bookings-list");
+      if (bookingsList.querySelector(".empty-state")) bookingsList.replaceChildren();
+      const row = document.createElement("tr");
+      [`IPL-${Date.now().toString().slice(-6)}`, `Match ${matchSelect.value}: ${fixture.teams}`, stand, quantity, money(total)]
+        .forEach(value => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        });
+      bookingsList.append(row);
+      event.currentTarget.reset();
+      updateSummary();
+      document.querySelector("#my-bookings").scrollIntoView({ behavior: "smooth" });
+    });
+
+    updateSummary();
+  </script>
+</body>
+</html>
